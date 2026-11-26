@@ -21,29 +21,41 @@ export default function QuoteForm({ compact = false }) {
   }
 }, [status])
 
-  async function submit(e) {
-    e.preventDefault()
-    setBusy(true)
-    setStatus('')
+  
+async function submit(e) {
+  e.preventDefault()
+  setBusy(true)
+  setStatus('')
 
-    const form = e.currentTarget
-    const data = Object.fromEntries(new FormData(form).entries())
+  const form = e.currentTarget
+  const data = Object.fromEntries(new FormData(form).entries())
 
-    try {
-      const r = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      })
-      if (!r.ok) throw new Error('Request failed')
-      setStatus('success')
-      form.reset()
-    } catch {
-      setStatus('error')
-    } finally {
-      setBusy(false)
+  try {
+    const API_URL = import.meta.env.VITE_API_URL || ''
+
+    const r = await fetch(`${API_URL}/api/leads`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+
+    if (!r.ok) {
+      const error = await r.json().catch(() => ({}))
+      throw new Error(error.error || 'Request failed')
     }
+
+    setStatus('success')
+    form.reset()
+
+  } catch (error) {
+    console.error('Quote submission failed:', error)
+    setStatus('error')
+
+  } finally {
+    setBusy(false)
   }
+}
+
 
   return (
     <form className={compact ? 'space-y-3' : 'space-y-4'} onSubmit={submit}>

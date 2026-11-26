@@ -200,8 +200,12 @@ app.post('/api/leads', async (req, res) => {
   }
 })
 
-const port = process.env.PORT || 5000
+export default app
 
-app.listen(port, () => {
-  console.log(`Parlier Roofing API listening on ${port}`)
-})
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 5000
+
+  app.listen(port, () => {
+    console.log(`Parlier Roofing API listening on ${port}`)
+  })
+}
