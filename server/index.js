@@ -13,8 +13,25 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' }
 }))
 
+const allowedOrigins = [
+  'https://parlierroofingco.com',
+  'https://www.parlierroofingco.com',
+  'http://localhost:5173'
+]
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+  origin: (origin, callback) => {
+    const normalizedOrigin = origin?.replace(/\/+$/, '')
+
+    if (!origin || allowedOrigins.includes(normalizedOrigin)) {
+      return callback(null, normalizedOrigin || true)
+    }
+
+    return callback(new Error('Not allowed by CORS'))
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204
 }))
 
 app.use(express.json({ limit: '30kb' }))
