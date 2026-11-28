@@ -1,4 +1,3 @@
-
 import React from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react'
@@ -115,7 +114,7 @@ export default function ServiceDetail() {
             <div className="h-[300px] overflow-hidden bg-slate-100 md:h-[380px]">
               <img
                 src={service.image}
-                alt={t(slug)}
+                alt={`${t(slug)} roofing system and material`}
                 className="h-full w-full object-cover"
               />
             </div>
@@ -152,6 +151,43 @@ export default function ServiceDetail() {
               {t(service.process)}
             </p>
           </div>
+
+         <section
+  className="mt-16 border-t border-slate-200 pt-10"
+  aria-labelledby="related-roofing-services"
+>
+  <h2
+    id="related-roofing-services"
+    className="font-display text-3xl font-bold text-roof-navy"
+  >
+    {t('relatedServicesTitle')}
+  </h2>
+
+  <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
+    {t('relatedServicesDescription')}
+  </p>
+
+  <div className="mt-6 flex flex-wrap gap-3">
+    {Object.keys(serviceDetails)
+      .filter(serviceSlug => serviceSlug !== slug)
+      .map(serviceSlug => (
+        <Link
+          key={serviceSlug}
+          to={`/services/${serviceSlug}`}
+          className="border border-slate-200 px-4 py-3 text-sm font-semibold text-roof-navy transition hover:border-roof-red hover:text-roof-red"
+        >
+          {t(serviceSlug)}
+        </Link>
+      ))}
+  </div>
+
+  <Link
+    to="/services"
+    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-roof-red"
+  >
+    {t('viewAllRoofingServices')} <ArrowRight size={16} />
+  </Link>
+</section>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-5">
             <Link

@@ -1,4 +1,3 @@
-
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ShieldCheck, House, Building2, ClipboardCheck } from 'lucide-react'
@@ -41,7 +40,6 @@ export function SectionHeading({ eyebrow, title, copy, center = false }) {
   )
 }
 
-
 export function ServiceCards({ limit }) {
   const { t } = useLanguage()
 
@@ -57,7 +55,7 @@ export function ServiceCards({ limit }) {
             <img
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               src={img}
-              alt={t(nameKey)}
+              alt={`${t(nameKey)} roofing service in Parlier, California`}
             />
             <span className="absolute bottom-3 left-4 z-10 font-display text-2xl text-white drop-shadow">
               0{i + 1}

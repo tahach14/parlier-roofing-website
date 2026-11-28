@@ -236,7 +236,10 @@ metalProcess: 'The roof is inspected and measured, and the appropriate panel sys
 decksDetail: 'Deck projects can include outdoor deck improvements as well as roof deck surfaces. The right solution depends on how the space is used, the existing structure, and whether waterproofing is required beneath the finished surface.',
 decksSuitable: 'For properties looking to improve an outdoor living area or address a roof deck surface. Structural condition, drainage, access, and waterproofing requirements should be reviewed before work begins.',
 decksBenefits: 'A properly planned deck project can make an outdoor space more useful and improve the appearance of the property. For roof decks, suitable waterproofing and drainage details are especially important.',
-decksProcess: 'The existing area is assessed for structure, condition, drainage, and intended use. The project scope and suitable materials are then determined, followed by preparation and installation based on the specific deck requirements.'
+decksProcess: 'The existing area is assessed for structure, condition, drainage, and intended use. The project scope and suitable materials are then determined, followed by preparation and installation based on the specific deck requirements.',
+relatedServicesTitle: 'Related Roofing Services',
+relatedServicesDescription: 'Explore other roofing systems and project options offered by Parlier Roofing Co. in Parlier, California.',
+viewAllRoofingServices: 'View all roofing services',
   },
 
   es: {
@@ -471,7 +474,10 @@ metalProcess: 'Se inspecciona y mide el techo, y se selecciona el sistema de pan
 decksDetail: 'Los proyectos de terrazas pueden incluir mejoras en espacios exteriores y superficies de terrazas sobre techos. La solución adecuada depende del uso del espacio, la estructura existente y si se requiere impermeabilización debajo de la superficie terminada.',
 decksSuitable: 'Para propiedades que desean mejorar un espacio exterior o trabajar en la superficie de una terraza sobre el techo. Antes de comenzar, se deben revisar la estructura, el drenaje, el acceso y los requisitos de impermeabilización.',
 decksBenefits: 'Un proyecto de terraza bien planificado puede hacer que un espacio exterior sea más funcional y mejorar la apariencia de la propiedad. En las terrazas sobre techos, la impermeabilización y el drenaje adecuados son especialmente importantes.',
-decksProcess: 'Se evalúa el área existente, incluyendo la estructura, el estado, el drenaje y el uso previsto. Después se determinan el alcance del proyecto y los materiales adecuados, seguidos de la preparación y la instalación según los requisitos específicos de la terraza.'
+decksProcess: 'Se evalúa el área existente, incluyendo la estructura, el estado, el drenaje y el uso previsto. Después se determinan el alcance del proyecto y los materiales adecuados, seguidos de la preparación y la instalación según los requisitos específicos de la terraza.',
+relatedServicesTitle: 'Servicios de Techado Relacionados',
+relatedServicesDescription: 'Explore otros sistemas de techado y opciones de proyectos que ofrece Parlier Roofing Co. en Parlier, California.',
+viewAllRoofingServices: 'Ver todos los servicios de techado',
 
   }
 }
