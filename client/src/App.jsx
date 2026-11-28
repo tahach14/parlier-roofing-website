@@ -9,10 +9,12 @@ import Contact from './pages/Contact'
 import { LanguageProvider } from './context/LanguageContext'
 import ScrollToTop from './components/ScrollToTop'
 import ServiceDetail from './pages/ServiceDetail'
+import SEO from './components/SEO'
 
 export default function App() {
   return (
     <LanguageProvider>
+      <SEO />
        <ScrollToTop />
       <Layout>
         <Routes>
