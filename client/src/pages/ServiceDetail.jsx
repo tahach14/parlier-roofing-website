@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react'
-import { PageHero, CTA } from '../components/Sections'
+import { PageHero } from '../components/Sections'
 import { useLanguage } from '../context/LanguageContext'
 
 const serviceDetails = {
@@ -75,6 +75,7 @@ export default function ServiceDetail() {
         <h1 className="font-display text-3xl font-bold text-roof-navy">
           Service Not Found
         </h1>
+
         <Link
           to="/services"
           className="mt-6 inline-flex items-center gap-2 font-bold text-roof-red"
@@ -84,6 +85,11 @@ export default function ServiceDetail() {
       </div>
     )
   }
+
+  const localIntro = t('localServiceIntro').replace(
+    '{service}',
+    t(slug)
+  )
 
   return (
     <>
@@ -95,7 +101,6 @@ export default function ServiceDetail() {
 
       <section className="py-16 md:py-24">
         <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
-
           <div className="grid items-center gap-10 md:grid-cols-2">
             <div>
               <span className="text-xs font-bold uppercase tracking-[.2em] text-roof-red">
@@ -108,6 +113,10 @@ export default function ServiceDetail() {
 
               <p className="mt-5 text-base leading-8 text-slate-600">
                 {t(service.description)}
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-slate-500">
+                {localIntro}
               </p>
             </div>
 
@@ -125,6 +134,7 @@ export default function ServiceDetail() {
               <h3 className="font-display text-2xl font-bold text-white">
                 {t('suitableFor')}
               </h3>
+
               <p className="mt-4 text-sm leading-7 text-white/80">
                 {t(service.suitable)}
               </p>
@@ -134,8 +144,13 @@ export default function ServiceDetail() {
               <h3 className="font-display text-2xl font-bold text-white">
                 {t('serviceBenefits')}
               </h3>
+
               <div className="mt-4 flex items-start gap-3">
-                <CheckCircle2 className="mt-1 shrink-0 text-roof-red" size={20} />
+                <CheckCircle2
+                  className="mt-1 shrink-0 text-roof-red"
+                  size={20}
+                />
+
                 <p className="text-sm leading-7 text-white/80">
                   {t(service.benefits)}
                 </p>
@@ -147,47 +162,48 @@ export default function ServiceDetail() {
             <h3 className="font-display text-3xl font-bold text-roof-navy">
               {t('serviceProcess')}
             </h3>
+
             <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600">
               {t(service.process)}
             </p>
           </div>
 
-         <section
-  className="mt-16 border-t border-slate-200 pt-10"
-  aria-labelledby="related-roofing-services"
->
-  <h2
-    id="related-roofing-services"
-    className="font-display text-3xl font-bold text-roof-navy"
-  >
-    {t('relatedServicesTitle')}
-  </h2>
+          <section
+            className="mt-16 border-t border-slate-200 pt-10"
+            aria-labelledby="related-roofing-services"
+          >
+            <h2
+              id="related-roofing-services"
+              className="font-display text-3xl font-bold text-roof-navy"
+            >
+              {t('relatedServicesTitle')}
+            </h2>
 
-  <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-    {t('relatedServicesDescription')}
-  </p>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
+              {t('relatedServicesDescription')}
+            </p>
 
-  <div className="mt-6 flex flex-wrap gap-3">
-    {Object.keys(serviceDetails)
-      .filter(serviceSlug => serviceSlug !== slug)
-      .map(serviceSlug => (
-        <Link
-          key={serviceSlug}
-          to={`/services/${serviceSlug}`}
-          className="border border-slate-200 px-4 py-3 text-sm font-semibold text-roof-navy transition hover:border-roof-red hover:text-roof-red"
-        >
-          {t(serviceSlug)}
-        </Link>
-      ))}
-  </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {Object.keys(serviceDetails)
+                .filter(serviceSlug => serviceSlug !== slug)
+                .map(serviceSlug => (
+                  <Link
+                    key={serviceSlug}
+                    to={`/services/${serviceSlug}`}
+                    className="border border-slate-200 px-4 py-3 text-sm font-semibold text-roof-navy transition hover:border-roof-red hover:text-roof-red"
+                  >
+                    {t(serviceSlug)}
+                  </Link>
+                ))}
+            </div>
 
-  <Link
-    to="/services"
-    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-roof-red"
-  >
-    {t('viewAllRoofingServices')} <ArrowRight size={16} />
-  </Link>
-</section>
+            <Link
+              to="/services"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-roof-red"
+            >
+              {t('viewAllRoofingServices')} <ArrowRight size={16} />
+            </Link>
+          </section>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-5">
             <Link
@@ -206,7 +222,6 @@ export default function ServiceDetail() {
               <ArrowRight size={17} />
             </Link>
           </div>
-
         </div>
       </section>
     </>

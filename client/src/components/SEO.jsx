@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
@@ -6,9 +5,9 @@ const SITE_URL = 'https://www.parlierroofingco.com'
 
 const pageSEO = {
   '/': {
-    title: 'Parlier Roofing Co. | Residential & Commercial Roofing in Parlier, CA',
+    title: 'Roofing Contractor in Parlier, CA | Parlier Roofing Co.',
     description:
-      'Parlier Roofing Co. provides residential and commercial roofing solutions in Parlier, California. Explore roofing services and request a free estimate.'
+      'Parlier Roofing Co. provides residential and commercial roofing in Parlier, CA, including TPO, PVC, torch-down, shingle, tile, and metal roofing. Request a free estimate.'
   },
 
   '/our-works': {
@@ -26,13 +25,13 @@ const pageSEO = {
   '/services': {
     title: 'Roofing Services in Parlier, CA | Parlier Roofing Co.',
     description:
-      'Explore TPO and PVC, torch-down, roof coatings, shingle, tile, metal roofing, and deck services from Parlier Roofing Co. Request a free estimate.'
+      'Explore residential and commercial roofing in Parlier, CA, including TPO, PVC, torch-down, roof coatings, shingles, tile, metal roofing, and decks.'
   },
 
   '/contact': {
-    title: 'Contact Parlier Roofing Co. | Free Roofing Estimate',
+    title: 'Contact a Roofing Contractor in Parlier, CA | Parlier Roofing Co.',
     description:
-      'Contact Parlier Roofing Co. in Parlier, CA for residential and commercial roofing services. Call (559) 572-3526 or request a free estimate.'
+      'Request a free roofing estimate from Parlier Roofing Co. in Parlier, CA. Call (559) 572-3526 to discuss residential or commercial roofing.'
   }
 }
 
@@ -105,7 +104,7 @@ export default function SEO() {
 
     const seo = pathname.startsWith('/services/')
       ? serviceSEO[slug] || {
-          title: 'Roofing Services | Parlier Roofing Co.',
+          title: 'Roofing Services in Parlier, CA | Parlier Roofing Co.',
           description:
             'Explore roofing services from Parlier Roofing Co. in Parlier, California.'
         }
